@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Reschedule Appointment</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="C:/xampp/htdocs/clinic_scheduler/js/main.js"></script>
+
+</head>
+<body>
+  <div class="container">
+    <h2>Reschedule Appointment</h2>
+
+    <!-- ALERT SYSTEM -->
+    <?php if (isset($_GET['error'])): ?>
+      <div style="color: red;"><?php echo htmlspecialchars($_GET['error']); ?></div>
+    <?php endif; ?>
+    <?php if (isset($_GET['success'])): ?>
+      <div style="color: green;"><?php echo htmlspecialchars($_GET['success']); ?></div>
+    <?php endif; ?>
+
+    <form action="../php/reschedule.php" method="post">
+      <input type="text" name="appointment_id" placeholder="Appointment ID" required>
+      <input type="date" name="new_date" required>
+      <input type="time" name="new_time" required>
+      <button type="submit">Reschedule</button>
+    </form>
+  </div>
+</body>
+</html>

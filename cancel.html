@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Cancel Appointment</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="C:/xampp/htdocs/clinic_scheduler/js/main.js"></script>
+
+</head>
+<body>
+  <div class="container">
+    <h2>Cancel Appointment</h2>
+
+    <!-- ALERT SYSTEM -->
+    <?php if (isset($_GET['error'])): ?>
+      <div style="color: red;"><?php echo htmlspecialchars($_GET['error']); ?></div>
+    <?php endif; ?>
+    <?php if (isset($_GET['success'])): ?>
+      <div style="color: green;"><?php echo htmlspecialchars($_GET['success']); ?></div>
+    <?php endif; ?>
+
+    <form action="../php/cancel.php" method="post">
+      <input type="text" name="appointment_id" placeholder="Appointment ID" required>
+      <button type="submit">Cancel Appointment</button>
+    </form>
+  </div>
+</body>
+</html>

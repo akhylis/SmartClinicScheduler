@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Clinic Scheduler Login</h2>
+
+    <!-- ALERT SYSTEM -->
+    <?php if (isset($_GET['error'])): ?>
+      <div style="color: red;"><?php echo htmlspecialchars($_GET['error']); ?></div>
+    <?php endif; ?>
+    <?php if (isset($_GET['success'])): ?>
+      <div style="color: green;"><?php echo htmlspecialchars($_GET['success']); ?></div>
+    <?php endif; ?>
+
+    <form action="php/login.php" method="post">
+      <input type="text" name="username" placeholder="Username" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <select name="role" required>
+        <option value="">Select Role</option>
+        <option value="patient">Patient</option>
+        <option value="doctor">Doctor</option>
+        <option value="admin">Admin</option>
+      </select>
+      <button type="submit">Login</button>
+    </form>
+  </div>
+</body>
+</html>

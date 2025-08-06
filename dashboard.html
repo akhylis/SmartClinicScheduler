@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Patient Dashboard</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="C:/xampp/htdocs/clinic_scheduler/js/main.js"></script>
+
+</head>
+<body>
+  <div class="container">
+    <h2>Welcome, Patient</h2>
+
+    <!-- ALERT SYSTEM -->
+    <?php if (isset($_GET['error'])): ?>
+      <div style="color: red;"><?php echo htmlspecialchars($_GET['error']); ?></div>
+    <?php endif; ?>
+    <?php if (isset($_GET['success'])): ?>
+      <div style="color: green;"><?php echo htmlspecialchars($_GET['success']); ?></div>
+    <?php endif; ?>
+
+    <a href="book_appointment.html">Book Appointment</a><br>
+    <a href="reschedule.html">Reschedule Appointment</a><br>
+    <a href="cancel.html">Cancel Appointment</a><br>
+    <a href="../index.html">Logout</a>
+  </div>
+</body>
+</html>

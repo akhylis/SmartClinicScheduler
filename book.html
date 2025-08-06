@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Book Appointment</title>
+  <script src="C:/xampp/htdocs/clinic_scheduler/js/main.js"></script>
+
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Book Appointment</h2>
+
+    <!-- ALERT SYSTEM -->
+    <?php if (isset($_GET['error'])): ?>
+      <div style="color: red;"><?php echo htmlspecialchars($_GET['error']); ?></div>
+    <?php endif; ?>
+    <?php if (isset($_GET['success'])): ?>
+      <div style="color: green;"><?php echo htmlspecialchars($_GET['success']); ?></div>
+    <?php endif; ?>
+
+    <form action="../php/book_appointment.php" method="post">
+      <input type="text" name="patient_id" placeholder="Your ID" required>
+      <input type="text" name="doctor_id" placeholder="Doctor ID" required>
+      <input type="date" name="date" required>
+      <input type="time" name="time" required>
+      <button type="submit">Book</button>
+    </form>
+  </div>
+</body>
+</html>
